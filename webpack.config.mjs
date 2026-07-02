@@ -51,6 +51,7 @@ export default{
     plugins: [
         new HtmlWebpackPlugin({
             template: './public/index.html',
+            mainFields: ['browser', 'module', 'main'],
         })
     ]
 }
