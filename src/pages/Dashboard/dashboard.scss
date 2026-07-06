@@ -1,0 +1,102 @@
+$color-free: #10b981;
+$color-reserved: #f59e0b;
+$color-occupied: #ef4444;
+
+.dashboard-header{
+    display: flex;
+    justify-content: space-around;
+    
+}
+
+.status-legend {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    .legend-item {
+        width: 70px;
+        height: 70px;
+        border-radius: 10px;
+        padding: 5px;
+        margin: 20px;
+
+        &.free {
+            background-color: $color-free;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        &.reserved {
+            background-color: $color-reserved;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        &.occupied {
+            background-color: $color-occupied;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+    }
+
+}
+
+.tables-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 20px;
+
+    .crm-table {
+        padding: 24px;
+        border-radius: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-number {
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .table-capacity {
+            font-size: 14px;
+            color: #090b0e;
+        }
+
+        .table-time {
+            font-size: 13px;
+            font-weight: 600;
+            color: $color-reserved;
+        }
+
+        &.free {
+            background-color: $color-free;
+        }
+
+        &.reserved {
+            background-color: $color-reserved;
+        }
+
+        &.occupied {
+            background-color: $color-occupied;
+        }
+    }
+}

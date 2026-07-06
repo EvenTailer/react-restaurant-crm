@@ -17,6 +17,12 @@ export const apiSlice = createApi({
         getRecipes: builder.query({
             query:()=>'/recipes?limit=30',
         }),
+        getEmployeeById:builder.query({
+            query:(id)=>`users/${id}`
+        }),
+        getRecipes:builder.query({
+            query:()=>'/recipes'
+        })
     }),
 });
-export const {useLoginMutation,useGetEmployeesQuery,useGetRecipesQuery} = apiSlice;
+export const {useLoginMutation,useGetEmployeesQuery,useGetRecipesQuery,useGetEmployeeByIdQuery} = apiSlice;

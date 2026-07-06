@@ -1,0 +1,40 @@
+$accent-blue: #38bdf8;
+
+.lists-employees {
+    h2{
+        color:$accent-blue;
+    }
+    .employee-wrapper{
+        display: flex;
+        border: 1px solid #38bdf8;
+        border-radius: 5px;
+        margin: 5px;
+        justify-content: space-between;
+        background-color: #6f7070;
+
+        .employee-profile{
+            display: flex;
+            align-items: center;
+            
+
+            img{
+                width: 40px;
+                margin: 10px;
+                border-radius: 50%;
+                background-color: #38bdf8;
+            }
+            .employee-name{
+                color: #fff;
+            }
+        }
+        .employee-info{
+            display: flex;
+            flex-direction: column;
+            span{
+                color: #fff;
+                margin: 2px;
+                padding: 4px;
+            }
+        }
+    }
+}
