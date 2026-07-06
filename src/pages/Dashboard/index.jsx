@@ -1,13 +1,16 @@
 import React,{useState} from "react";
-import { initialTables } from "../../data/tableData.js";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import './dashboard.scss';
 
 const DashboardPage = ()=> {
-    const [tables,setTabels] = useState(initialTables);
+    const tables = useSelector((state) =>state.tables.list);
+    const navigate = useNavigate()
 
-    const handleTableCheck = (tableId)=>{
-        console.log(`Clicked on table ${tableId}`);
+    const handleTableClick = (tableId)=>{
+        console.log(`click on table ${tableId}`);
         
+        navigate(`/table/${tableId}`)
     }
     return (
         <div className="dashboard-page">
@@ -27,13 +30,14 @@ const DashboardPage = ()=> {
                     
                     return <div key={table.id}
                     className={`crm-table ${table.status}`}
-                    onClick={()=>handleTableCheck(table.id)}
+                    onClick={()=>handleTableClick(table.id)}
                     >
                         <div className="table-number"> Table №{table.number}</div>
                         <div className="table-capacity">👤 Places : {table.capacity} </div>
                         {table.status === 'reserved' && table.reserveTime && (
-                            <div className="teble time"> ⏰ {table.reserveTime},{table.reserveName}</div>
+                            <div className="table-time"> ⏰ {table.reserveTime},{table.reserveName}</div>
                         )}
+                        {table.waiterName && <div className="table-waiter">🏃‍♂️{table.waiterName}</div>}
                     </div> 
                 })}
             </div>

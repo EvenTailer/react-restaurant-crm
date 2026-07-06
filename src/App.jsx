@@ -7,6 +7,7 @@ import DashboardPage from './pages/Dashboard/index.jsx';
 import EmployeesPage from './pages/Employees/index.jsx';
 import EmployeeDetailPage from './pages/EmployeeDetail/index.jsx';
 import MenuPage from './pages/Menu/index.jsx';
+import TableDetailPage from './pages/TableDetail/index.jsx';
 
 const ProtectedRoute = ({ children }) => {
   const { token } = useSelector((state) => state.auth);
@@ -46,6 +47,9 @@ const App = () => {
         }, {
           path: 'menu',
           element: <MenuPage />
+        },{
+          path: 'table/:id',
+          element:<TableDetailPage/>
         }
       ]
     },
