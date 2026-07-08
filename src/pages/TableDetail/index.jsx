@@ -1,9 +1,11 @@
-import React from "react";
+import {React,useState} from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { useGetEmployeesQuery } from "../../store/api/apiSlice";
 import { updateTableStatus, setTableWaiter } from "../../store/tablesSlice.js";
 import './tableDetail.scss';
+import TableStatusBlock from "./TableStatusBlock.jsx";
+import TableWaiterBlock from "./TableWaiterBlock.jsx";
 
 
 const TableDetailPage = () => {
@@ -15,35 +17,16 @@ const TableDetailPage = () => {
     // take a table data 
     const table = useSelector((state) =>
         state.tables.list.find((t) => t.id === Number(id)));
+
+    // local state for reserved form
+    const [reserveName,setReserveName] = useState(table?.reserveName || "");
+    const [reserveTime,setReserveTime] = useState(table?.reserveTime || "");
     
     // preparing a list of employees(weiter)
     const { data: employeesData, isLoading: employeesLoading } = useGetEmployeesQuery();
     if (!table) return <div>Table not found</div>;
 
-    // change status function 
-    const handleStatusChange = (newStatus) => {
-        dispatch(updateTableStatus({
-            id: table.id,
-            status: newStatus,
-            reserveName: newStatus === 'free' ? null : table.reserveName,
-            reserveTime: newStatus === 'free' ? null : table.reserveTime
-        }));
-    };
-
-    // function add weiter
-
-    const handleWaiterChange = (e) => {
-        const waiterId = Number(e.target.value);
-        const waiter = employeesData.users.find((user) => user.id === waiterId);
-
-        if (waiter) {
-            dispatch(setTableWaiter({
-                id: table.id,
-                waiterId: waiter.id,
-                waiterName: `${waiter.firstName} ${waiter.lastName}`
-            }))
-        }
-    }
+    
     return (
         <div className="table-detail-page">
             <div className="detail-header">
@@ -52,41 +35,14 @@ const TableDetailPage = () => {
             </div>
             <div className="detail-grid">
                 <div className="setting-card">
-                    <section className="status-section">
-                        <h3>Table status</h3>
-                        <div className="status-buttons">
-                            <button className={`status-btn free ${table.status === 'free' ? 'active' : ''}`}
-                                onClick={() => handleStatusChange('free')}
-                            >Free</button>
-                            <button className={`status-btn occupied ${table.status === 'occupied' ? 'active' : ''}`}
-                                onClick={() => handleStatusChange('occupied')}
-                            >Occupied</button>
-                            <button className={`status-btn reserved ${table.status === 'reserved' ? 'active' : ''}`}
-                                onClick={() => handleStatusChange('reserved')}
-                            >Reserved</button>
-                        </div>
-                    </section>
-                    <section className="waiter-section">
-                        <h3>To appoint weiter</h3>
-                        {employeesLoading ? <p>Loading employees...</p> : (
-                            <select value={table.waiterId || ''}
-                                onChange={handleWaiterChange}
-                                className="waiter-select"
-                            >
-                                <option value="" disabled>Choose the employees</option>
-                                {employeesData?.users.map(user => (
-                                    <option
-                                        key={user.id}
-                                        value={user.id}
-                                    >
-                                        {user.firstName} {user.lastName} ({user.role})
-                                    </option>
-                                ))}
-                            </select>
-
-                        )}
-                        {table.waiterName && <p className="current-waiter">currently serving: <span>{table.waiterName}</span></p>}
-                    </section>
+                    
+                    <TableStatusBlock
+                    table={table}
+                    />
+                    
+                    <TableWaiterBlock
+                    table={table}
+                    />
                 </div>
                 {/* Info about order */}
                 <div className="order-card">
@@ -99,7 +55,7 @@ const TableDetailPage = () => {
                     </div>
                     <div className="total-check">
                         <span>Итого:</span>
-                        <span>0 ₩</span>
+                        <span>0 $</span>
                     </div>
                 </div>
             </div>

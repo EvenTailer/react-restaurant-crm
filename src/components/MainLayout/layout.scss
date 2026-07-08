@@ -1,4 +1,4 @@
-$bg-sidebar: #1e293b;
+$bg-sidebar: #0f172a;
 $bg-main: #f8fafc;
 $text-dark: #0f172a;
 $text-muted: #64748b;
@@ -10,121 +10,155 @@ $accent-blue: #38bdf8;
   justify-content: space-between;
   height: 100vh;
   overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
 
   button {
-    background-color: rgb(218, 37, 37);
-    color: #fff;
-    height: 40px;
+    background-color: white;
+    color: $text-dark;
+    height: 36px;
+    padding: 0 12px;
     border-radius: 6px;
     border: 1px solid $border-color;
-    transition: background 0.2s;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
 
     &:hover {
-      background-color: rgb(78, 23, 9);
+      background-color: $bg-main;
+      border-color: #cbd5e1;
     }
   }
 
+  // Sidebar
   .crm-sidebar {
-    width: 250px;
+    width: 240px;
     background-color: $bg-sidebar;
     color: #ffffff;
-    padding: 24px;
+    padding: 24px 16px;
     display: flex;
     flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
   }
 
+  .sidebar-logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 24px;
+    padding-left: 12px;
+    letter-spacing: 0.5px;
+
+    span {
+      color: $accent-blue;
+    }
+  }
+
+  // Navigate on sidebar
   .crm-navigation {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-
-
+    gap: 8px;
 
     .nav-link {
-      background-color: #669edf;
-      border: 1px solid $border-color;
-      color: #ffffff;
+      color: #94a3b8;
       text-decoration: none;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 6px;
-      transition: background 0.2s;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.15s ease;
 
       &:hover {
-        background-color: #334155;
-        color: #fff;
+        background-color: rgba(255, 255, 255, 0.05);
+        color: #ffffff;
+      }
+
+      &.active {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
       }
     }
   }
 
-  .sidebar-logo {
-    font-size: 20px;
-    font-weight: bold;
-    color: $accent-blue;
-    margin-bottom: 30px;
-    text-align: center;
-  }
-
+  // Content right side
   .crm-container {
     flex: 1;
     display: flex;
     flex-direction: column;
     height: 100%;
+    background-color: $bg-main;
 
+    // header
     .crm-header {
-      height: 100px;
+      height: 64px;
       background-color: #fff;
-      bottom: 1px solid $border-color;
+      border-bottom: 1px solid $border-color;
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 0 24px;
 
       .header-time {
-        font-size: 14px;
+        font-size: 13px;
         color: $text-muted;
+        font-weight: 500;
       }
 
       .heder-title {
-        h2 {
-          margin: 0;
-          font-size: 18px;
+
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: $text-dark;
+      }
+    }
+
+    // Header profile
+    .header-profile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .user-info {
+        display: flex;
+        align-items: center;
+
+        img {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          object-fit: cover;
+          margin-right: 8px;
+          border: 1px solid $border-color;
+        }
+
+        .user-name {
+          font-size: 14px;
+          font-weight: 500;
           color: $text-dark;
         }
       }
 
-      .header-profile {
-        display: flex;
-        align-items: center;
-        gap: 15px;
+      .btn-exit {
+        background-color: #ef4444;
+        color: white;
+        border: none;
+        height: 32px;
+        padding: 0 12px;
 
-        .user-info {
-          display: flex;
-          align-items: center;
-
-          img {
-            background-color: #51679b;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-right: 10px;
-          }
-
-          .user-name {
-            font-size: 16px;
-          }
+        &:hover {
+          background-color: #dc2626;
         }
       }
-
-      
     }
   }
-
-
 }
+
+// main area
 .crm-main-content {
-        flex: 1;
-        padding: 24px;
-        background-color: $bg-main;
-        overflow-y: auto; 
-      }
+  flex: 1;
+  padding: 24px;
+  background-color: $bg-main;
+  overflow-y: auto;
+}

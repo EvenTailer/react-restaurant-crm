@@ -1,102 +1,157 @@
-$color-free: #10b981;
-$color-reserved: #f59e0b;
-$color-occupied: #ef4444;
+$color-free-bg: #f0fdf4;
+$color-free-text: #166534;
+$color-free-border: #bbf7d0;
 
-.dashboard-header{
-    display: flex;
-    justify-content: space-around;
-    
-}
+$color-reserved-bg: #fffbeb;
+$color-reserved-text: #92400e;
+$color-reserved-border: #fef08a;
 
-.status-legend {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
+$color-occupied-bg: #fef2f2;
+$color-occupied-text: #991b1b;
+$color-occupied-border: #fecaca;
 
-    .legend-item {
-        width: 70px;
-        height: 70px;
-        border-radius: 10px;
-        padding: 5px;
-        margin: 20px;
+$text-dark: #0f172a;
+$text-muted: #64748b;
+$border-light: #e2e8f0;
 
-        &.free {
-            background-color: $color-free;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 14px;
-            font-weight: bold;
+.dashboard-page {
+    font-family: system-ui, -apple-system, sans-serif;
+    color: $text-dark;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+
+    // Шапка дашборда
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 32px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid $border-light;
+
+        h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
         }
-
-        &.reserved {
-            background-color: $color-reserved;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        &.occupied {
-            background-color: $color-occupied;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
     }
 
-}
-
-.tables-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(150px, 1fr));
-    gap: 20px;
-
-    .crm-table {
-        padding: 24px;
-        border-radius: 12px;
-        text-align: center;
-        cursor: pointer;
-        transition: transform 0.2s, box-shadow 0.2s;
+    // tables status
+    .status-legend {
         display: flex;
-        flex-direction: column;
-        gap: 8px;
+        gap: 16px;
 
-        &:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
-        }
-
-        .table-number {
-            font-weight: 700;
-            font-size: 18px;
-        }
-
-        .table-capacity {
-            font-size: 14px;
-            color: #090b0e;
-        }
-
-        .table-time {
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             font-size: 13px;
-            font-weight: 600;
-            color: $color-reserved;
-        }
+            font-weight: 500;
+            color: $text-muted;
 
-        &.free {
-            background-color: $color-free;
-        }
+            &::before {
+                content: '';
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+            }
 
-        &.reserved {
-            background-color: $color-reserved;
-        }
+            &.free::before {
+                background-color: #22c55e;
+            }
 
-        &.occupied {
-            background-color: $color-occupied;
+            &.reserved::before {
+                background-color: #eab308;
+            }
+
+            &.occupied::before {
+                background-color: #ef4444;
+            }
+        }
+    }
+
+    // tables grid
+    .tables-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+        gap: 20px;
+
+        .crm-table {
+            padding: 24px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            background: white;
+            border: 1px solid $border-light;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px -2px rgba(0, 0, 0, 0.05);
+            }
+
+            .table-number {
+                font-weight: 600;
+                font-size: 16px;
+                color: $text-dark;
+            }
+
+            .table-capacity {
+                font-size: 13px;
+                color: $text-muted;
+            }
+
+            .table-time {
+                font-size: 12px;
+                font-weight: 500;
+                margin-top: 4px;
+                padding: 2px 8px;
+                border-radius: 4px;
+                background: rgba(0, 0, 0, 0.03);
+            }
+
+            .table-waiter {
+                font-size: 12px;
+                color: $text-muted;
+                margin-top: 2px;
+            }
+
+            &.free {
+                background-color: $color-free-bg;
+                border-color: $color-free-border;
+
+                .table-number {
+                    color: $color-free-text;
+                }
+            }
+
+            &.reserved {
+                background-color: $color-reserved-bg;
+                border-color: $color-reserved-border;
+
+                .table-number {
+                    color: $color-reserved-text;
+                }
+
+                .table-time {
+                    color: $color-reserved-text;
+                }
+            }
+
+            &.occupied {
+                background-color: $color-occupied-bg;
+                border-color: $color-occupied-border;
+
+                .table-number {
+                    color: $color-occupied-text;
+                }
+            }
         }
     }
 }
