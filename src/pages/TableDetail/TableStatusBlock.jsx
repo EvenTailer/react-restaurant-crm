@@ -6,9 +6,11 @@ import { initialTables } from "../../data/tableData";
 const TableStatusBlock = ({ table }) => {
 
     const dispatch = useDispatch();
-    const tables = useSelector((state)=>state.tables.list)
+    const tables = useSelector((state) => state.tables.list)
     const [reserveName, setReserveName] = useState(table?.reserveName || '');
     const [reserveTime, setReserveTime] = useState(table?.reserveTime || '');
+    // variale flag for edit reservation
+    const [isEding, setIsEditing] = useState(!table?.reserveName);
 
     useEffect(() => {
         setReserveName(table?.reserveName || '');
@@ -26,7 +28,7 @@ const TableStatusBlock = ({ table }) => {
         }));
     }
 
-    // save name and time reservation
+    // save name and time reservation and change flag edit
     const handleSaveReservation = (e) => {
 
         e.preventDefault();
@@ -34,10 +36,7 @@ const TableStatusBlock = ({ table }) => {
             alert('Please fill in both name and time');
             return;
         }
-        console.log(reserveName,reserveTime);
-        
-        
-        
+
         dispatch(updateTableStatus({
             id: table.id,
             status: 'reserved',
@@ -45,7 +44,8 @@ const TableStatusBlock = ({ table }) => {
             reserveTime: reserveTime,
         }))
 
-        console.log(tables);
+        setIsEditing(false)
+
     };
 
     return (
@@ -63,28 +63,43 @@ const TableStatusBlock = ({ table }) => {
                 >Reserved</button>
             </div>
             {table.status === 'reserved' && (
-                <form onSubmit={handleSaveReservation}
-                    className="reservation-form">
-                    <h4>Reservation details</h4>
-                    <div className="form-group">
-                        <label>Guest Name:</label>
-                        <input type="text"
-                            value={reserveName}
-                            onChange={(e) => setReserveName(e.target.value)}
-                            placeholder="e.g. John Doe"
-                        />
-                    </div>
-                    <div className="form-group">
-                        <label>Time:</label>
-                        <input type="time"
-                            value={reserveTime}
-                            onChange={(e) => setReserveTime(e.target.value)}
-                        />
-                    </div>
-                    <button className="btn-save-reserve"
-                        type="submit"
-                    >Save Reservation</button>
-                </form>
+                <div className="reservation-container">
+                    {isEding ? (
+                        <form onSubmit={handleSaveReservation}
+                        className="reservation-form">
+                        <h4>Reservation details</h4>
+                        <div className="form-group">
+                            <label>Guest Name:</label>
+                            <input type="text"
+                                value={reserveName}
+                                onChange={(e) => setReserveName(e.target.value)}
+                                placeholder="e.g. John Doe"
+                            />
+                        </div>
+                        <div className="form-group">
+                            <label>Time:</label>
+                            <input type="time"
+                                value={reserveTime}
+                                onChange={(e) => setReserveTime(e.target.value)}
+                            />
+                        </div>
+                        <button className="btn-save-reserve"
+                            type="submit"
+                        >Save Reservation</button>
+                    </form>
+                    ) : (
+                        <div className="reservation-info-display">
+                            <div>
+                                <p>👤 Name: {table.reserveName}</p>
+                                <p>⏰ Time: {table.reserveTime}</p>
+                            </div>
+                            <button type="button" onClick={() => setIsEditing(true)}>
+                                ✏️ Edit
+                            </button>
+                        </div>
+
+                    )}
+                </div>
             )}
         </section>
 
