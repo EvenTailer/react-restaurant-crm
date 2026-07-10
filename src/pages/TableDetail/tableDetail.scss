@@ -303,3 +303,193 @@ $accent-color: #0f172a; // сдержанный темный акцент вме
     }
   }
 }
+
+.order-split-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 16px;
+
+
+  .order-sub-list {
+    background: #ffffff;
+
+    h4 {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    p {
+      margin: 0;
+      font-size: 13px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: #f8fafc; 
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #1e293b;
+
+      span {
+        font-weight: 500;
+
+        strong {
+          color: #64748b;
+          font-weight: 500;
+          font-size: 13px;
+          margin-left: 6px;
+        }
+      }
+
+
+      div {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        img {
+          width: 32px;
+          height: 32px;
+          border-radius: 4px;
+          object-fit: cover;
+          border: 1px solid #e2e8f0;
+          background: #f1f5f9;
+        }
+
+
+        span {
+          font-weight: 600;
+          color: #0f172a;
+          min-width: 50px;
+          text-align: right;
+        }
+
+        button {
+          height: 28px;
+          padding: 0 10px;
+          font-size: 12px;
+          font-weight: 500;
+          border-radius: 4px;
+          border: 1px solid #e2e8f0;
+          background: #ffffff;
+          color: #64748b;
+          cursor: pointer;
+          transition: all 0.15s ease;
+
+          &:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+            border-color: #cbd5e1;
+          }
+        }
+      }
+    }
+
+    &.served {
+      li {
+        background: #fafafa;
+        border-color: #e2e8f0;
+
+        span {
+          color: #64748b;
+
+          span {
+            color: #10b981; 
+            margin-right: 4px;
+            font-weight: bold;
+          }
+        }
+
+        div button {
+          color: #ef4444;
+          border-color: #fca5a5;
+          background: #fef2f2;
+
+          &:hover {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #f87171;
+          }
+        }
+      }
+    }
+  }
+
+  .btn-add-dishes {
+    width: 100%;
+    height: 40px;
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: #1e293b;
+    }
+  }
+}
+
+.order-billing-zone {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 2px dashed #e2e8f0; 
+
+  .total-check {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 16px;
+
+    span:last-child {
+      font-size: 22px; 
+      color: #10b981;  
+    }
+  }
+
+  // Кнопка закрытия счета
+  .btn-close-order {
+    width: 100%;
+    height: 44px;
+    background-color: #10b981;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background-color: #059669; 
+    }
+  }
+}

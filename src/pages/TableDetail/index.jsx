@@ -6,6 +6,7 @@ import { updateTableStatus, setTableWaiter } from "../../store/tablesSlice.js";
 import './tableDetail.scss';
 import TableStatusBlock from "./TableStatusBlock.jsx";
 import TableWaiterBlock from "./TableWaiterBlock.jsx";
+import TableOrderBlock from "./TableOrderBlock.jsx";
 
 
 const TableDetailPage = () => {
@@ -45,19 +46,9 @@ const TableDetailPage = () => {
                     />
                 </div>
                 {/* Info about order */}
-                <div className="order-card">
-                    <h3>This order</h3>
-                    <div className="order-placeholder">
-                        <p>Will be a dish list</p>
-                        <button className="btn-add-dishes"
-                            onClick={() => navigate('/menu')}
-                        >go to menu</button>
-                    </div>
-                    <div className="total-check">
-                        <span>Итого:</span>
-                        <span>0 $</span>
-                    </div>
-                </div>
+                <TableOrderBlock
+                table={table}
+                />
             </div>
         </div>
     )
