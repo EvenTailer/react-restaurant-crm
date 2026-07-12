@@ -1,0 +1,41 @@
+// Header profile
+$border-color: #e2e8f0;
+$text-dark: #0f172a;
+
+.header-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .user-info {
+        display: flex;
+        align-items: center;
+
+        img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 8px;
+            border: 1px solid $border-color;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: $text-dark;
+        }
+    }
+
+    .btn-exit {
+        background-color: #ef4444;
+        color: white;
+        border: none;
+        height: 32px;
+        padding: 0 12px;
+
+        &:hover {
+            background-color: #dc2626;
+        }
+    }
+}
