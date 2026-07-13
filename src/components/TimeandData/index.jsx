@@ -30,7 +30,7 @@ const TimeAndData = ()=>{
     },[])
 
     return (
-        <div className="heder-time">
+        <div className="header-time">
             <span>{timeString}</span>
         </div>
     )

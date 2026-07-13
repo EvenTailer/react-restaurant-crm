@@ -1,8 +1,9 @@
 import React from "react";
+import './title.scss'
 
 const Title = () => {
     return (
-        <div className="heder-title">
+        <div className="header-title">
             <h2>The control panel</h2>
         </div>
     )

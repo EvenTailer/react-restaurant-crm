@@ -5,6 +5,9 @@ $text-muted: #64748b;
 $border-color: #e2e8f0;
 $accent-blue: #38bdf8;
 
+$breakpoint-mobile: 480px;
+$breakpoint-tablet: 768px;
+
 .crm-layout {
   display: flex;
   justify-content: space-between;
@@ -12,7 +15,6 @@ $accent-blue: #38bdf8;
   overflow: hidden;
   font-family: system-ui, -apple-system, sans-serif;
 
-  // Content right side
   .crm-container {
     flex: 1;
     display: flex;
@@ -20,7 +22,6 @@ $accent-blue: #38bdf8;
     height: 100%;
     background-color: $bg-main;
 
-    // header
     .crm-header {
       height: 64px;
       background-color: #fff;
@@ -29,14 +30,30 @@ $accent-blue: #38bdf8;
       justify-content: space-between;
       align-items: center;
       padding: 0 24px;
+      flex-shrink: 0;
+      gap: 8px;
+
+      @media (max-width: $breakpoint-tablet) {
+        padding: 0 16px;
+        height: 56px;
+      }
+
+      @media (max-width: $breakpoint-mobile) {
+        padding: 0 12px;
+        height: 48px;
+        gap: 6px;
+      }
     }
   }
 }
 
-// main area
 .crm-main-content {
   flex: 1;
   padding: 24px;
   background-color: $bg-main;
   overflow-y: auto;
+
+  @media (max-width: $breakpoint-mobile) {
+    padding: 12px;
+  }
 }

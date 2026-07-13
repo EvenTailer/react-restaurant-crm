@@ -54,4 +54,4 @@ const TableDetailPage = () => {
     )
 
 }
-export default TableDetailPage
+export default TableDetailPage;

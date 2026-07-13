@@ -1,6 +1,15 @@
 $text-muted: #64748b;
+$breakpoint-tablet: 768px;
+
 .header-time {
-        font-size: 13px;
-        color: $text-muted;
-        font-weight: 500;
-      }
+  font-size: 13px;
+  color: $text-muted;
+  font-weight: 500;
+  white-space: nowrap;        
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @media (max-width: $breakpoint-tablet) {
+    display: none; 
+  }
+}

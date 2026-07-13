@@ -1,9 +1,22 @@
 $text-dark: #0f172a;
+$breakpoint-mobile: 480px;
+$breakpoint-tablet: 768px;
 
-.heder-title {
-
+.header-title {
     margin: 0;
     font-size: 16px;
     font-weight: 600;
     color: $text-dark;
+
+    @media (max-width: $breakpoint-tablet) {
+        h2 {
+            margin-left: 40px;
+        }
+    }
+
+    @media (max-width: $breakpoint-mobile) {
+        h2 {
+            display: none; 
+        }
+    }
 }

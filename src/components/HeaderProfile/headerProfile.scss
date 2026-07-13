@@ -1,6 +1,7 @@
 // Header profile
 $border-color: #e2e8f0;
 $text-dark: #0f172a;
+$breakpoint-mobile: 480px;
 
 .header-profile {
     display: flex;
@@ -24,6 +25,10 @@ $text-dark: #0f172a;
             font-size: 14px;
             font-weight: 500;
             color: $text-dark;
+            white-space: nowrap;        
+            overflow: hidden;           
+            text-overflow: ellipsis;    
+            max-width: 120px;  
         }
     }
 
