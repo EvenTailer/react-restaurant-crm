@@ -42,8 +42,8 @@ const LoginPage = () => {
         }
         try {
             const userData = await login({ username: userName.trim(), password: password.trim() }).unwrap();
-            console.log("1. ОТВЕТ СЕРВЕРА USER_DATA:", userData);
-            console.log("2. ТОКЕН ОТ СЕРВЕРА:", userData?.accessToken);
+            console.log("1. SERVER ANSWER USER_DATA:", userData);
+            console.log("2. TOKEN FROM SERVER:", userData?.accessToken);
             dispatch(setCredentials({
                 user: {
                     id: userData.id,
@@ -53,11 +53,14 @@ const LoginPage = () => {
                     image: userData.image,
                     email: userData.email
                 },
-                token: userData.accessToken
+                token: {
+                    accessToken:userData.accessToken,
+                    refreshToken:userData.refreshToken,
+                }
             }));
             console.log(`Seccess,welcome ${userData.firstName}`);
         } catch (err) {
-            console.log("ОТВЕТ СЕРВЕРА ПРИ ОШИБКЕ:", err);
+            console.log("SERVER RESPONSE IN CASE OF ERROR:", err);
             if (err.status === 400) {
 
                 setCustomError('Uncorrect user name or password');

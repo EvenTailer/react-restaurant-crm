@@ -1,13 +1,28 @@
+import React, { Suspense, lazy } from 'react';
 import './assets/styles.scss';
 import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
-import LoginPage from './pages/Auth';
 import MainLayout from './components/MainLayout/index.jsx';
-import DashboardPage from './pages/Dashboard/index.jsx';
-import EmployeesPage from './pages/Employees/index.jsx';
-import EmployeeDetailPage from './pages/EmployeeDetail/index.jsx';
-import MenuPage from './pages/Menu/index.jsx';
-import TableDetailPage from './pages/TableDetail/index.jsx';
+
+// add lazy loading 
+const LoadingPage = lazy(()=>import('./pages/Auth'));
+const DashboardPage = lazy(() => import('./pages/Dashboard/index.jsx'));
+const EmployeesPage = lazy(() => import('./pages/Employees/index.jsx'));
+const EmployeeDetailPage = lazy(() => import('./pages/EmployeeDetail/index.jsx'));
+const MenuPage = lazy(() => import('./pages/Menu/index.jsx'));
+const TableDetailPage = lazy(() => import('./pages/TableDetail/index.jsx'));
+
+
+
+const withSuspense = (Component) => (
+  <Suspense fallback={
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', fontFamily: 'sans-serif', color: '#3b82f6' }}>
+      <h3>Loading page section...</h3>
+    </div>
+  }>
+    <Component />
+  </Suspense>
+);
 
 const ProtectedRoute = ({ children }) => {
   const { token } = useSelector((state) => state.auth);
@@ -23,7 +38,7 @@ const App = () => {
   const router = createBrowserRouter([
     {
       path: '/login',
-      element: <LoginPage />
+      element: withSuspense(LoadingPage),
     },
     {
       path: '/',
@@ -35,21 +50,21 @@ const App = () => {
       children: [
         {
           index: true,
-          element: <DashboardPage />
+          element: withSuspense(DashboardPage),
         },
         {
           path: 'employees',
-          element: <EmployeesPage />
+          element: withSuspense(EmployeesPage),
         },
         {
           path: 'employee/:id',
-          element: <EmployeeDetailPage />
+          element: withSuspense(EmployeeDetailPage),
         }, {
           path: 'menu',
-          element: <MenuPage />
+          element: withSuspense(MenuPage)
         },{
           path: 'table/:id',
-          element:<TableDetailPage/>
+          element:withSuspense(TableDetailPage)
         }
       ]
     },
