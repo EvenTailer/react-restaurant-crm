@@ -3,7 +3,7 @@
 # Restaurant CRM
 
 A web application for restaurant management featuring an interactive table layout, employee lists, and a menu catalog.
-You can view the live website here: <ЗАКИНУТЬ_НА_ХОСТИНГ>
+You can view the live website here: [Restauran CRM](https://app.gramilya.xyz)
 
 ---
 

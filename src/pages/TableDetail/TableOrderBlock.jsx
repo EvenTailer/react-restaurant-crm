@@ -65,9 +65,7 @@ const TableOrderBlock = ({ table }) => {
                     <h4>🍽️ Served Items ({servedItems.length})</h4>
                     {servedItems.length === 0 ? <p>Nothing served yet.</p> : (
                         <ul>
-                            {servedItems.map(dish => {
-                                console.log(dish.name);
-                                
+                            {servedItems.map(dish => {                                
 
                                return <li key={dish.id}>
                                     <span><span>✓</span>{dish.name} <strong>x{dish.quantity}</strong></span>

@@ -42,8 +42,6 @@ const LoginPage = () => {
         }
         try {
             const userData = await login({ username: userName.trim(), password: password.trim() }).unwrap();
-            console.log("1. SERVER ANSWER USER_DATA:", userData);
-            console.log("2. TOKEN FROM SERVER:", userData?.accessToken);
             dispatch(setCredentials({
                 user: {
                     id: userData.id,
@@ -72,7 +70,7 @@ const LoginPage = () => {
 
     return (
         <div className="auth-container">
-            <h2>Login Restourant CRM</h2>
+            <h2>Login Restaurant CRM</h2>
             {customError && <div className="error-massage">{customError}</div>}
 
             <form onSubmit={handleSubmit}

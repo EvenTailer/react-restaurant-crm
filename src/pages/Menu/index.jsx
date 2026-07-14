@@ -17,7 +17,6 @@ const MenuPage = ()=>{
     const {data,isLoading,isError} = useGetRecipesQuery();
 
     const handleAddOrder = (dish) =>{
-        console.log(fromTableId);
         
         if(!fromTableId){
             alert('Pleace select the table first ')
@@ -39,13 +38,13 @@ const MenuPage = ()=>{
         alert(`Added dish ${dish.name} order table №${fromTableId}`)
     }
     
-    if(isLoading) return <div className="loading">Загрузка меню ресторана...</div>;
-    if(isError) return <div className="error">Не удалось загрузить меню</div>;
+    if(isLoading) return <div className="loading">Downloading restaurant menu...</div>;
+    if(isError) return <div className="error">Couldn't load the menu</div>;
 
     return (
         <div className="menu-page">
             <div className="menu-header">
-                <h1>Resaurant menu</h1>
+                <h1>Restaurant menu</h1>
                 <p>Total positions {data.recipes.length}</p>
             </div>
 

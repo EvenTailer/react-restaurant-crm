@@ -1,6 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 import './assets/styles.scss';
-import { createBrowserRouter, RouterProvider, Navigate } from 'react-router-dom';
+import { createHashRouter, RouterProvider, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import MainLayout from './components/MainLayout/index.jsx';
 
@@ -16,7 +16,7 @@ const TableDetailPage = lazy(() => import('./pages/TableDetail/index.jsx'));
 
 const withSuspense = (Component) => (
   <Suspense fallback={
-    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', fontFamily: 'sans-serif', color: '#3b82f6' }}>
+    <div className="style-loading">
       <h3>Loading page section...</h3>
     </div>
   }>
@@ -35,7 +35,7 @@ const ProtectedRoute = ({ children }) => {
 const App = () => {
 
   // seatting up routing between pages
-  const router = createBrowserRouter([
+  const router = createHashRouter([
     {
       path: '/login',
       element: withSuspense(LoadingPage),

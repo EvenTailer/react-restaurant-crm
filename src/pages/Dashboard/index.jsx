@@ -8,7 +8,6 @@ const DashboardPage = ()=> {
     const navigate = useNavigate()
 
     const handleTableClick = (tableId)=>{
-        console.log(`click on table ${tableId}`);
         
         navigate(`/table/${tableId}`)
     }

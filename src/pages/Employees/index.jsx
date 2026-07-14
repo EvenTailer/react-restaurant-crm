@@ -5,7 +5,6 @@ import './employees.scss';
 
 const EmployeesPage = () => {
     const {data,isLoading} = useGetEmployeesQuery();
-    // console.log(data);    
     const navigate = useNavigate();   
     if (isLoading) return <div>Loading employees</div>
     const handleEmployeeClick = (userId) =>{
@@ -16,7 +15,6 @@ const EmployeesPage = () => {
             <h2>Lists employees</h2>
             <div className="container-employees">
                 {data.users.map((user)=>{
-                    //  console.log(user);
                      
                     return <div key={user.id} 
                                 className="employee-wrapper"

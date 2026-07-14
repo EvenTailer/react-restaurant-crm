@@ -6,13 +6,20 @@ body {
   margin: 0;
   padding: 20px;
   background-color: #424755;
-  
+
 }
 
 h1 {
   color: $primary-color;
   text-align: center;
- 
-  
-  
+
+}
+
+.style-loading {
+  display: 'flex';
+  justify-content: 'center';
+  align-items: 'center';
+  height: '100vh';
+  font-family: 'sans-serif';
+  color: '#3b82f6';
 }

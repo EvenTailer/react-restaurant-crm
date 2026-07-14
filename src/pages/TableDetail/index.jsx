@@ -1,7 +1,7 @@
 import {React,useState} from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { useGetEmployeesQuery } from "../../store/api/apiSlice";
+import { useGetEmployeesQuery } from "../../store/api/apiSlice.js";
 import { updateTableStatus, setTableWaiter } from "../../store/tablesSlice.js";
 import './tableDetail.scss';
 import TableStatusBlock from "./TableStatusBlock.jsx";

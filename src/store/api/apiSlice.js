@@ -24,7 +24,6 @@ const baseQueryWithReauth = async (args, api, extraOptions) => {
     // If server says 401, access token dead
 
     if (result.error && result.error.status === 401) {
-        console.log('Access token dead, attempting to refresh...');
         // Take the refresh token
         const refreshToken = api.getState().auth.token?.refreshToken;
         if (refreshToken) {
@@ -39,7 +38,6 @@ const baseQueryWithReauth = async (args, api, extraOptions) => {
                     extraOptions
                 );
                 if (refreshResult.data) {
-                    console.log('Token seccessfully refreshed');
 
                     // Save the fresh token into Redux
                     api.dispatch(setCredentials({

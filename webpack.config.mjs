@@ -1,38 +1,39 @@
-// const path = require('path');
-// const HtmlWebpackPlugins = require('html-webpack-plugin');
 import path from 'path';
-import {fileURLToPath} from 'url';
+import { fileURLToPath } from 'url';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export default{
+const isProduction = process.env.NODE_ENV === 'production';
+
+export default {
     entry: './src/index.js',
-    output:{
-        path:path.resolve(__dirname,'dist'),
-        filename: 'bundle.js',
+    output: {
+        path: path.resolve(__dirname, 'dist'),
+        filename: isProduction ? '[name].[contenthash].js' : 'bundle.js',
+        chunkFilename: isProduction ? '[name].[contenthash].chunk.js' : '[name].chunk.js',
         clean: true,
-        publicPath:'/'
+        publicPath: '/'
     },
-    mode: 'development',
-    devtool: 'inline-source-map',
-    devServer:{
-        static:'./dist',
-        port:3000,
-        open:true,
+    mode: isProduction ? 'production' : 'development',
+    devtool: isProduction ? false : 'eval-cheap-module-source-map',
+    devServer: {
+        static: './dist',
+        port: 3000,
+        open: true,
         historyApiFallback: true,
     },
-    module:{
-        rules:[
+    module: {
+        rules: [
             {
-                test:/\.(js|jsx)$/,
+                test: /\.(js|jsx)$/,
                 exclude: /node_modules/,
                 type: 'javascript/auto',
                 use: 'babel-loader',
             },
             {
-                test:/\.s[ac]ss$/i,
+                test: /\.s[ac]ss$/i,
                 use: [
                     'style-loader',
                     'css-loader',
@@ -40,12 +41,12 @@ export default{
                 ],
             },
             {
-                test:/\.(png|svg|jpg|jpeg|gif)$/i,
-                type: 'asset/resourse'
+                test: /\.(png|svg|jpg|jpeg|gif)$/i,
+                type: 'asset/resource',
             },
         ]
     },
-    resolve:{
+    resolve: {
         extensions: ['.js', '.jsx'],
     },
     plugins: [
