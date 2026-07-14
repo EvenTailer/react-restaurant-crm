@@ -78,12 +78,14 @@ const LoginPage = () => {
                 <input
                     type="text"
                     placeholder="username"
+                    aria-label="Login"
                     value={userName}
                     onChange={(e) => setUserName(e.target.value)}
                 />
                 <input
                     type="password"
                     placeholder="password"
+                    aria-label="Password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                 />

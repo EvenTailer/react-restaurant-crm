@@ -17,7 +17,7 @@ export default {
         publicPath: '/'
     },
     mode: isProduction ? 'production' : 'development',
-    devtool: isProduction ? false : 'eval-cheap-module-source-map',
+    devtool: isProduction ? 'source-map' : 'eval-cheap-module-source-map',
     devServer: {
         static: './dist',
         port: 3000,

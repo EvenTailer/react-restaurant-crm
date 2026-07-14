@@ -49,7 +49,7 @@ const TableOrderBlock = ({ table }) => {
                                 <li key={dish.id}>
                                     <span>{dish.name} <strong> qyantity :{dish.quantity}</strong></span>
                                     <div>
-                                        <img src={dish.image} alt="" />
+                                        <img src={dish.image} alt="{dish.name}" />
                                         <span>{dish.price * dish.quantity} $</span>
                                         <button onClick={() => handleServe(dish.id)}>✔️ Serve</button>
                                         <button onClick={() => handleCancel(dish.id, 'preparing')}>❌</button>
@@ -70,7 +70,7 @@ const TableOrderBlock = ({ table }) => {
                                return <li key={dish.id}>
                                     <span><span>✓</span>{dish.name} <strong>x{dish.quantity}</strong></span>
                                     <div>
-                                        <img src={dish.image} alt="" />
+                                        <img src={dish.image} alt="{dish.name}" />
                                         <   span>{dish.price * dish.quantity} $</span>
                                         <button onClick={() => handleCancel(dish.id, 'served')}>Remove</button>
                                     </div>
